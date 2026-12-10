@@ -12,6 +12,7 @@ import { clearCakeVideo, loadCakeVideo, saveCakeVideo } from "./components/moon/
 import { WelcomeEntrance } from "./components/moon/WelcomeEntrance";
 
 const STORAGE_KEY = "deeply_love_for_moon_v1";
+const THEME_DEFAULT_VERSION_KEY = "deeply_love_for_moon_theme_default_v2";
 
 interface LetterPreset {
   id: string;
@@ -74,7 +75,16 @@ interface FloatingBlossom {
 function loadSavedData(): MoonSiteData {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return DEFAULT_MOON_DATA;
+    const shouldApplyMidnightDefault =
+      localStorage.getItem(THEME_DEFAULT_VERSION_KEY) !== "1";
+
+    if (shouldApplyMidnightDefault) {
+      localStorage.setItem(THEME_DEFAULT_VERSION_KEY, "1");
+    }
+
+    if (!raw) {
+      return { ...DEFAULT_MOON_DATA, themeId: "midnight-starlight" };
+    }
     const parsed = JSON.parse(raw) as Partial<MoonSiteData>;
     const savedMemories = Array.isArray(parsed.memories) ? parsed.memories : [];
     const mergedMemories: MemoryEntry[] = DEFAULT_MOON_DATA.memories.map(
@@ -93,6 +103,9 @@ function loadSavedData(): MoonSiteData {
     return {
       ...DEFAULT_MOON_DATA,
       ...parsed,
+      themeId: shouldApplyMidnightDefault
+        ? "midnight-starlight"
+        : (parsed.themeId || DEFAULT_MOON_DATA.themeId),
       heroPhotoDataUrl: resolvedHeroPhoto,
       birthdayAge: normalizedAge || DEFAULT_MOON_DATA.birthdayAge,
       memories: mergedMemories,
@@ -3056,6 +3069,7 @@ export default function App() {
     </div>
   );
 }
+
 
 
 
