@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+Myanmar:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: #fff8f8;
+    color: #4e303d;
+    font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+.font-serif-editorial {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.font-romantic-script {
+  font-family: "Great Vibes", "Playfair Display", Georgia, serif;
+}
+/* Royal Palace Typography */
+.font-royal-title {
+  font-family: "Cinzel Decorative", "Noto Serif Myanmar", serif;
+}
+
+.font-royal-body {
+  font-family: "Cormorant Garamond", "Noto Serif Myanmar", serif;
+}
+
+.font-royal-myanmar {
+  font-family: "Noto Serif Myanmar", "Cormorant Garamond", serif;
+}
+
+@keyframes candleFlicker {
+  0% {
+    transform: translateY(0) scaleX(1) scaleY(1) rotate(-2deg);
+    opacity: 0.96;
+  }
+  50% {
+    transform: translateY(-1px) scaleX(0.95) scaleY(1.06) rotate(2.5deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0.5px) scaleX(1.03) scaleY(0.96) rotate(-1deg);
+    opacity: 0.92;
+  }
+}
+
+@keyframes flameAuraPulse {
+  0%,
+  100% {
+    transform: scale(0.95);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 0.95;
+  }
+}
+
+@keyframes floatHeartUp {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-110vh) rotate(24deg);
+    opacity: 0;
+  }
+}
+
+.candle-flame {
+  transform-origin: 50% 90%;
+  animation: candleFlicker 1.9s ease-in-out infinite alternate;
+}
+
+.flame-aura {
+  animation: flameAuraPulse 2.2s ease-in-out infinite;
+}
+
+.floating-heart {
+  animation: floatHeartUp linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .candle-flame,
+  .flame-aura,
+  .floating-heart {
+    animation: none;
+  }
+}

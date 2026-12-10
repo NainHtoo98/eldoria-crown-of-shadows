@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff4f6" />
+  <title>Deeply Love for Moon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div id="hearts-layer" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#home">♡ <span>for Moon</span></a>
+    <button class="music-button" id="musicToggle" type="button" aria-pressed="false">
+      <span class="music-icon">♫</span><span id="musicLabel">Play our song</span>
+    </button>
+    <audio id="backgroundMusic" loop preload="none">
+      <source src="assets/our-song.mp3" type="audio/mpeg" />
+    </audio>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-kicker"><span></span> A little universe made just for you <span></span></div>
+      <p class="eyebrow">HAPPY BIRTHDAY, MY MOON</p>
+      <h1>Deeply Love<br><em>for Moon</em></h1>
+      <p class="hero-copy">To the girl who makes ordinary days feel like magic.<br />Today, the whole little universe celebrates you.</p>
+      <a class="primary-button" href="#letter">Open your birthday surprise <span>♡</span></a>
+      <div class="hero-note">Made with all my heart, just for you</div>
+      <div class="moon-orbit" aria-hidden="true"><div class="moon-shape"></div><span class="orbit-star star-a">✦</span><span class="orbit-star star-b">✧</span><span class="orbit-star star-c">·</span></div>
+      <div class="scroll-cue">SCROLL TO FEEL THE LOVE <span>↓</span></div>
+    </section>
+
+    <section class="section letter-section" id="letter">
+      <div class="section-heading">
+        <p class="eyebrow">A LETTER FROM MY HEART</p>
+        <h2>For you, <em>Moon.</em></h2>
+        <p>Some feelings are too big for a message, but I'll try.</p>
+      </div>
+      <article class="letter-card">
+        <div class="letter-top">♡ <span>A little love letter</span> ♡</div>
+        <p class="salutation">My dearest Moon,</p>
+        <p>Happy birthday, my love. I hope today reminds you how precious you are and how much happiness you bring into my life.</p>
+        <p>Thank you for every smile, every memory, every little moment, and for being someone so special to my heart. No matter how far the road goes, I want to keep choosing you, understanding you, and growing with you.</p>
+        <p>May this new chapter bring you gentle days, beautiful surprises, brave dreams, and all the love you deserve. Whenever life feels heavy, I hope you remember that you never have to face it without someone cheering for you.</p>
+        <p class="letter-final">I love you — more deeply than these words can say.</p>
+        <p class="signature">Forever yours, <span>♡</span></p>
+      </article>
+      <p class="edit-hint">You can replace this sample letter with your own words in <code>index.html</code>.</p>
+    </section>
+
+    <section class="section memories-section" id="memories">
+      <div class="section-heading">
+        <p class="eyebrow">LITTLE MOMENTS, BIG LOVE</p>
+        <h2>Our <em>memories.</em></h2>
+        <p>Every picture holds a piece of my favorite story.</p>
+      </div>
+      <div class="memory-grid">
+        <figure class="memory-card memory-tall"><img src="assets/photo1.jpg" alt="Our favorite memory one" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="photo-placeholder">♡<span>Add photo 1</span></div><figcaption>One of my favorite days</figcaption></figure>
+        <figure class="memory-card"><img src="assets/photo2.jpg" alt="Our favorite memory two" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="photo-placeholder">♡<span>Add photo 2</span></div><figcaption>Your smile, my favorite view</figcaption></figure>
+        <figure class="memory-card"><img src="assets/photo3.jpg" alt="Our favorite memory three" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="photo-placeholder">♡<span>Add photo 3</span></div><figcaption>A moment I'll keep forever</figcaption></figure>
+      </div>
+      <p class="edit-hint">Add your pictures to the <code>assets</code> folder and name them <code>photo1.jpg</code>, <code>photo2.jpg</code>, and <code>photo3.jpg</code>.</p>
+    </section>
+
+    <section class="section cake-section" id="cake">
+      <div class="section-heading">
+        <p class="eyebrow">MAKE A WISH</p>
+        <h2>A cake made <em>for you.</em></h2>
+        <p>Close your eyes, make a wish, then tap the button.</p>
+      </div>
+      <div class="cake-stage">
+        <div class="cake-glow"></div>
+        <div class="cake">
+          <div class="candles"><i class="candle"><b class="flame"></b></i><i class="candle"><b class="flame"></b></i><i class="candle"><b class="flame"></b></i></div>
+          <div class="cake-top"></div><div class="cake-middle"></div><div class="cake-bottom"></div><div class="cake-plate"></div>
+        </div>
+      </div>
+      <button class="primary-button" id="wishButton" type="button">Blow the candles ✨</button>
+      <p class="wish-message" id="wishMessage" aria-live="polite">May every beautiful wish find its way to you. ♡</p>
+    </section>
+
+    <section class="section timeline-section" id="timeline">
+      <div class="section-heading">
+        <p class="eyebrow">OUR STORY SO FAR</p>
+        <h2>Little chapters of <em>us.</em></h2>
+        <p>A few moments in a story I never want to end.</p>
+      </div>
+      <div class="timeline">
+        <article class="timeline-item"><span class="timeline-dot">♡</span><div><p class="timeline-date">THE BEGINNING</p><h3>When our story started</h3><p>The day a simple hello became the beginning of something special.</p></div></article>
+        <article class="timeline-item"><span class="timeline-dot">♡</span><div><p class="timeline-date">A FAVORITE MEMORY</p><h3>The moments we keep</h3><p>Little adventures, silly laughs, and memories that still make me smile.</p></div></article>
+        <article class="timeline-item"><span class="timeline-dot">♡</span><div><p class="timeline-date">TODAY & ALWAYS</p><h3>Still choosing you</h3><p>Another birthday, another chapter, and a thousand reasons to love you.</p></div></article>
+      </div>
+      <p class="edit-hint">Personalize the dates and descriptions in the timeline inside <code>index.html</code>.</p>
+    </section>
+
+    <section class="closing section">
+      <div class="closing-heart">♡</div>
+      <p class="eyebrow">ONE LAST THING</p>
+      <h2>Happy Birthday,<br /><em>my beautiful Moon.</em></h2>
+      <p>May your world be as lovely as the light you bring into mine.</p>
+      <div class="closing-sign">With all my love <span>♥</span></div>
+    </section>
+  </main>
+
+  <footer>Made with love, for Moon <span>♡</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>

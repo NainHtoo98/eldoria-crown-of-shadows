@@ -1,0 +1,6 @@
+{
+  "name": "Eldoria: Crown of Shadows",
+  "description": "A complete 2D top-down RPG in Python and Pygame featuring an interactive playable web edition, tile maps, enemy AI, quests, shops, and JSON save/load.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
