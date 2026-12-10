@@ -138,6 +138,8 @@ export default function App() {
   const [editingVideoCaption, setEditingVideoCaption] = useState(false);
   const [cakeVideoUrl, setCakeVideoUrl] = useState<string | null>(null);
   const [cakeVideoName, setCakeVideoName] = useState<string>("");
+  const displayCakeVideoUrl =
+    cakeVideoUrl || `${import.meta.env.BASE_URL}assets/memories/video.mp4`;
   const [letterBodyDraft, setLetterBodyDraft] = useState(() =>
     loadSavedData().letterParagraphs.join("\n\n")
   );
@@ -1361,6 +1363,11 @@ export default function App() {
                   wrapperClass = "",
                 } = options;
                 const chapterNum = String(idx + 1).padStart(2, "0");
+                const defaultPhoto =
+                  idx < 8
+                    ? `${import.meta.env.BASE_URL}assets/memories/photo${idx + 1}.${idx === 5 ? "jpg" : "jpeg"}`
+                    : null;
+                const displayPhoto = memory.imageDataUrl || defaultPhoto;
                 const photoShapeClass = featured
                   ? "rounded-t-[160px] rounded-b-[24px] h-[340px] sm:h-[400px] md:h-[432px]"
                   : arched
@@ -1431,7 +1438,7 @@ export default function App() {
                     )}
 
                     {/* Photo Window */}
-                    {memory.imageDataUrl ? (
+                    {displayPhoto ? (
                       <div
                         className={`relative w-full overflow-hidden border ${photoShapeClass}`}
                         style={{
@@ -1440,10 +1447,10 @@ export default function App() {
                         }}
                       >
                         <img
-                          src={memory.imageDataUrl}
+                          src={displayPhoto}
                           alt={memory.caption}
                           referrerPolicy="no-referrer"
-                          onClick={() => setLightboxMemory(memory)}
+                          onClick={() => setLightboxMemory({ ...memory, imageDataUrl: displayPhoto })}
                           className="w-full h-full object-cover cursor-pointer transition-transform duration-500 group-hover:scale-[1.03]"
                         />
                         <label
@@ -1565,7 +1572,7 @@ export default function App() {
 {/* Lower 3-Card Keepsake Strip */}
 {/* Lower 3-Card Keepsake Strip */}
 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 w-full">
-  {data.memories.slice(6, 9).map((mem, offset) =>
+  {data.memories.slice(5, 8).map((mem, offset) =>
     renderMemoryCard(mem, offset + 5, {
       arched: offset % 2 === 0,
       tiltClass:
@@ -2217,7 +2224,7 @@ export default function App() {
                   {/* Romantic Cinema Video Window */}
                  
  
-{cakeVideoUrl ? (
+{displayCakeVideoUrl ? (
   <motion.div
     initial={{
       opacity: 0,
@@ -2258,7 +2265,7 @@ export default function App() {
         duration: 0.1,
         delay: 5.5,
       }}
-      src={cakeVideoUrl}
+      src={displayCakeVideoUrl}
       controls
       playsInline
       className="w-full h-full object-contain"
@@ -3049,6 +3056,8 @@ export default function App() {
     </div>
   );
 }
+
+
 
 
 
